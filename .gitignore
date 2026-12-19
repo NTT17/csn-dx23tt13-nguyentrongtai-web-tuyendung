@@ -1,0 +1,18 @@
+# Thư mục thư viện nặng của Laravel & Vue
+/backend/vendor/
+/frontend/node_modules/
+/frontend/dist/
+node_modules/
+vendor/
+
+# File cấu hình bảo mật (chứa mật khẩu database, API key)
+.env
+/backend/.env
+/frontend/.env
+
+# File rác hệ điều hành & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
