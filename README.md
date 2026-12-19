@@ -1,72 +1,121 @@
-# ĐỒ ÁN CƠ SỞ NGÀNH: WEBSITE TUYỂN DỤNG VIỆC LÀM VÀ THỰC TẬP CHO SINH VIÊN
+# WEBSITE TÌM KIẾM VIỆC LÀM VÀ TUYỂN DỤNG SINH VIÊN (JOB PORTAL)
 
-## 1. Thông tin sinh viên thực hiện
-* **Họ và tên:** Nguyễn Trọng Tài
-* **Mã số sinh viên:** 170123869
-* **Lớp:** DX23TT13
-* **Giảng viên hướng dẫn:** TS.Nguyễn Nhứt Lam
+Hệ thống hỗ trợ kết nối sinh viên tìm kiếm việc làm, thực tập với các doanh nghiệp/nhà tuyển dụng, tích hợp quy trình nộp CV trực tuyến và kiểm duyệt tin tuyển dụng dành cho quản trị viên.
 
 ---
 
-## 2. Giới thiệu đề tài
-Hệ thống hỗ trợ kết nối giữa **Sinh viên** tìm kiếm việc làm/thực tập và **Nhà tuyển dụng** đăng tin tuyển dụng, quản lý hồ sơ ứng tuyển trực tuyến, dưới sự kiểm duyệt của **Quản trị viên (Admin)**.
+## 1. Thông tin sinh viên thực hiện
+- **Họ và tên:** Nguyễn Trọng Tài
+- **MSSV:** 170123869
+- **Lớp:** DX23TT13
+- **Email:** taint171090@tvu-onschool.edu.vn
+- **Số điện thoại:** 0342843235
+- **Giảng viên hướng dẫn:** TS.Nguyễn Nhứt lam
 
-### Các chức năng chính theo phân quyền:
-* **Ứng viên (Sinh viên):** Đăng ký/đăng nhập, tìm kiếm & lọc việc làm theo ngành nghề/địa điểm/mức lương, xem chi tiết tin tuyển dụng, nộp hồ sơ ứng tuyển kèm CV (file PDF), theo dõi trạng thái hồ sơ.
-* **Nhà tuyển dụng (Employer):** Đăng ký tài khoản doanh nghiệp, đăng tin tuyển dụng mới, chỉnh sửa/xóa tin, xem danh sách ứng viên nộp hồ sơ, tải CV và duyệt/từ chối ứng viên.
-* **Quản trị viên (Admin):** Quản lý danh sách người dùng (Sinh viên & Nhà tuyển dụng), kiểm duyệt tin tuyển dụng, quản lý danh mục ngành nghề/kỹ năng, thống kê tổng quan hệ thống.
+---
+
+## 2. Cấu trúc thư mục Repository
+Cây thư mục được tổ chức theo đúng quy định quản lý đồ án:
+
+```text
+job-portal/
+├── progress-report/        # Báo cáo tiến độ thực hiện đồ án hàng tuần
+│   └── week-01.pdf
+├── scr/                    # Mã nguồn chính của hệ thống
+│   ├── backend/            # RESTful API viết bằng Laravel (PHP)
+│   └── frontend/           # Giao diện SPA viết bằng Vue 3
+├── setup/                  # File cài đặt và cơ sở dữ liệu mẫu
+│   └── job_portal.sql      # File xuất CSDL MySQL kèm dữ liệu mẫu
+├── thesis/                 # Tài liệu văn bản báo cáo đồ án
+│   ├── abs/                # Slide thuyết trình (.pptx), video demo
+│   ├── doc/                # Báo cáo đồ án bản Word (.docx)
+│   ├── html/               # Tài liệu dạng web (nếu có)
+│   ├── pdf/                # Báo cáo đồ án bản PDF (.pdf)
+│   └── refs/               # Tài liệu tham khảo
+├── .gitignore              # Loại trừ các thư mục thư viện nặng (vendor, node_modules)
+└── README.md               # Tài liệu hướng dẫn tổng quan và cài đặt dự án
+```
 
 ---
 
 ## 3. Công nghệ sử dụng
-* **Backend:** PHP, Laravel Framework (RESTful API, Laravel Sanctum)
-* **Frontend:** Vue 3, Vite, Vue Router, Pinia, Axios, Tailwind CSS / Bootstrap
-* **Cơ sở dữ liệu:** MySQL
-* **Môi trường phát triển:** Laragon, Visual Studio Code
+- **Backend:** PHP 8.x, Laravel Framework, Laravel Sanctum (Authentication)
+- **Frontend:** Vue 3 (Composition API), Vite, Vue Router, Pinia, Axios
+- **Cơ sở dữ liệu:** MySQL (Laragon)
 
 ---
 
-## 4. Hướng dẫn cài đặt và chạy dự án (Local)
+## 4. Chức năng chính của hệ thống
+- **Sinh viên (Ứng viên):** Đăng ký/Đăng nhập, tìm kiếm & lọc việc làm (theo từ khóa, loại hình, địa điểm), xem chi tiết công việc, tải lên hồ sơ CV (PDF) để ứng tuyển.
+- **Nhà tuyển dụng:** Đăng tin tuyển dụng mới, quản lý danh sách tin đăng, xem và duyệt hồ sơ ứng tuyển của sinh viên.
+- **Quản trị viên (Admin):** Kiểm duyệt tin tuyển dụng (`pending` / `approved`), quản lý người dùng và doanh nghiệp.
+
+---
+
+## 5. Hướng dẫn cài đặt và chạy chương trình
 
 ### Yêu cầu môi trường
-* PHP >= 8.1, Composer
-* Node.js >= 18.x, NPM
-* MySQL (khuyên dùng Laragon hoặc XAMPP)
+- **Laragon** (hoặc XAMPP) có sẵn PHP >= 8.1 và MySQL
+- **Composer**
+- **Node.js** (khuyên dùng bản LTS >= 18)
 
-### Bước 1: Clone dự án về máy
+### Bước 1: Clone Repository
 ```bash
-git clone https://github.com
-cd csn-dx23tt13-nguyentrongtai-web-tuyendung
+git clone <link-github-repository-cua-ban>
+cd job-portal
 ```
 
-### Bước 2: Cài đặt Backend (Laravel)
+### Bước 2: Khởi tạo Cơ sở dữ liệu
+1. Mở **Laragon** và bấm **Start All**.
+2. Mở **HeidiSQL** (hoặc phpMyAdmin), tạo database mới tên `job_portal` (hoặc import trực tiếp file `setup/job_portal.sql` vì file đã có sẵn lệnh tạo database và dữ liệu mẫu).
+
+### Bước 3: Cài đặt và chạy Backend (Laravel)
+Mở Terminal tại thư mục gốc dự án và chạy các lệnh sau:
 ```bash
-cd backend
+cd scr/backend
 composer install
 cp .env.example .env
 php artisan key:generate
 ```
-* Mở file `.env` và cấu hình thông tin kết nối cơ sở dữ liệu MySQL (`DB_DATABASE=job_portal`, `DB_USERNAME=root`, `DB_PASSWORD=`).
-* Tạo database tên `job_portal` trong MySQL, sau đó chạy lệnh tạo bảng và dữ liệu mẫu:
+Mở file `.env` trong `scr/backend/` và kiểm tra thông số kết nối database:
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=job_portal
+DB_USERNAME=root
+DB_PASSWORD=
+```
+Sau đó tạo liên kết lưu trữ CV và khởi chạy server Backend:
 ```bash
-php artisan migrate --seed
 php artisan storage:link
 php artisan serve
 ```
-*(Backend API mặc định chạy tại: `http://127.0.0.1:8000`)*
+*(Backend sẽ chạy tại địa chỉ: `http://127.0.0.1:8000`)*
 
-### Bước 3: Cài đặt Frontend (Vue 3)
-Mở một cửa sổ Terminal mới và chạy:
+### Bước 4: Cài đặt và chạy Frontend (Vue 3)
+Mở một cửa sổ **Terminal thứ hai** tại thư mục gốc dự án và chạy:
 ```bash
-cd frontend
+cd scr/frontend
 npm install
 npm run dev
 ```
-*(Frontend mặc định chạy tại: `http://localhost:5173`)*
+*(Truy cập giao diện web tại địa chỉ hiển thị trên Terminal, mặc định là: `http://localhost:5173`)*
 
 ---
 
-## 5. Tài khoản trải nghiệm mẫu (Seeder)
-* **Admin:** `admin@gmail.com` | Mật khẩu: `123456` 
-* **Nhà tuyển dụng:** `hr@gmail.com` | Mật khẩu: `123456`
-* **Sinh viên:** `sv@gmail.com` | Mật khẩu: `123456`
+## 6. Tài khoản trải nghiệm mẫu
+*(Dữ liệu có sẵn sau khi import `setup/job_portal.sql`)*
+
+| Vai trò | Email đăng nhập | Mật khẩu |
+| :--- | :--- | :--- |
+| **Quản trị viên (Admin)** | `admin@gmail.com` | `123456` |
+| **Nhà tuyển dụng** | `hr@gmail.com` | `123456` |
+| **Sinh viên** | `sv@gmail.com` | `123456` |
+
+---
+
+## 7. Tiến độ thực hiện
+- [x] Khởi tạo cấu trúc dự án, cấu hình GitHub & báo cáo tuần 01
+- [x] Thiết kế CSDL, xây dựng API & giao diện các phân hệ chính
+- [ ] Hoàn thiện cuốn báo cáo đồ án (`thesis/doc`, `thesis/pdf`) và slide thuyết trình (`thesis/abs`)
